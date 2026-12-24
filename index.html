@@ -387,8 +387,8 @@ a{color:inherit}
   font-variant-numeric:tabular-nums;
 }
 
-/* ── Intro film — takes the hero fan's place (the film opens and loops on that same fan).
-   Muted loop; reduced-motion / data-saver keep the poster only. ≤720px gets the 4:5 phone cut. ── */
+/* ── Intro film — 16:9 studio film on every width (phone cut comes later).
+   Muted loop; reduced-motion / data-saver keep the poster only. ── */
 .intro{
   width:100%;
   margin:clamp(30px,5vw,58px) auto 0;
@@ -400,7 +400,7 @@ a{color:inherit}
 }
 @media (max-width:720px){
   .intro{padding:5px;border-radius:22px;margin-top:34px}
-  .intro video{aspect-ratio:4/5;border-radius:17px}
+  .intro video{border-radius:17px}
 }
 
 /* ── Section lead ─────────────────────────────────────────── */
@@ -980,14 +980,14 @@ a{color:inherit}
       </a>
     </nav>
     <script>
-    /* 폭에 맞는 판을 고른다: 720px 이하 = 세로 4:5(폰 글자 크기), 그 밖 = 가로 16:9.
+    /* 모든 폭에서 가로 16:9 한 판(폰용 세로 판이 생기면 여기서 폭으로 고른다).
        포스터는 바로 붙이고, 영상 파일은 아래 스크립트가 조건(움직임 줄이기·데이터 절약)을 본 뒤에만 받는다. */
     (function(){
       var v = document.getElementById('introFilm');
       var mq = window.matchMedia('(max-width:720px)');
       function pick(){
-        var tall = mq.matches, b = 'media/kseries-intro' + (tall ? '-v' : '');
-        v.setAttribute('data-cut', tall ? 'v' : 'h');
+        var b = 'media/kseries-film';
+        v.setAttribute('data-cut', 'h');
         v.setAttribute('poster', b + '-poster.jpg');
         v._srcs = [[b + '.webm', 'video/webm'], [b + '.mp4', 'video/mp4']];
       }
